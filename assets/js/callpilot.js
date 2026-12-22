@@ -35,6 +35,7 @@ const scripts = [
 
 scripts.push(
     { id: 'product-general', category: '상품', icon: '◇', title: '상품 관련 문의를 하고 싶어요', keywords: '상품 문의 어떤 상품 상담 문의하고 싶다', context: '문의 내용을 듣고 상품 정보·사용법·주문 상담으로 연결', phone: '상품 관련 문의 도와드리겠습니다. 궁금하신 내용을 말씀해 주시겠어요?', online: '안녕하세요, 고객님. 상품명이나 모델명과 궁금하신 내용을 남겨주시면 상품 사양, 사용 가능 여부, 부품, 주문·배송 관련 정보 중 해당 내용을 확인해 상세히 안내드리겠습니다. 상품별 공식 정보에 없는 내용은 확인 후 답변드리겠습니다.', note: '고객 문의를 들은 후 상품 정보, 사용법, 부품, 전화 주문, 배송·반품·교환 중 해당 항목으로 이어가세요.' },
+    { id: 'invoice-documents', category: '상품', icon: '◇', title: '계산서 발행에 필요한 서류가 궁금해요', keywords: '계산서 세금계산서 사업자등록증 사본 이메일 계좌이체 제작도마', context: '계산서 발행 요청 시 준비할 서류와 이메일 주소 확인', phone: '계산서 발행을 위해 사업자등록증 사본과 이메일 주소가 필요합니다. 준비해 주실 수 있을까요?', online: '안녕하세요, 고객님. 계산서 발행을 위해 사업자등록증 사본과 계산서를 받으실 이메일 주소가 필요합니다. 준비하신 서류와 이메일 주소를 안내된 접수 방법으로 보내주시면 확인 후 담당 부서에 전달하겠습니다.', note: '서류 접수 채널과 계산서 발행 가능 여부를 확인한 후 안내하세요. 카드정보나 불필요한 개인정보는 받지 마세요.' },
     { id: 'order-phone', category: '상품', icon: '◇', title: '전화로 상품을 주문하고 싶어요', keywords: '전화 주문 인터넷 주문 어렵다 상품 구매 전화', context: '상품·옵션·수량·수령 정보 확인 후 전화 주문', phone: '전화 주문 도와드리겠습니다. 어떤 상품을 구매하시겠어요?', online: '안녕하세요, 고객님. 전화 주문이 가능한 상품인지와 현재 재고를 확인한 뒤 주문 절차를 안내드리겠습니다. 상품명·옵션·수량을 확인하고, 수령인 정보와 배송지, 결제 방법을 순서대로 확인하겠습니다. 개인정보는 주문 접수에 필요한 범위에서만 확인합니다.', note: '주문 접수 권한과 회사의 결제 절차를 먼저 확인하세요. 카드번호나 인증정보를 상담 메모에 기록하지 마세요.' },
     { id: 'bulk-order', category: '상품', icon: '◇', title: '대량 주문이나 견적을 문의하고 싶어요', keywords: '대량 주문 도매 식당 수량 100개 단체 견적 할인', context: '대량 구매 재고·단가·납기·견적 확인 문의', phone: '대량 주문 문의 주셨군요. 상품명과 필요한 수량, 희망 납기를 말씀해 주시면 재고와 공급 가능 여부를 확인하겠습니다.', online: '안녕하세요, 고객님. 대량 주문 확인을 위해 상품명·옵션·수량·희망 납기를 알려주세요. 재고, 공급 가능 수량, 단가 및 배송 일정을 확인해 안내드리겠습니다. 대량 구매 할인이나 별도 견적은 확인 전 확답드리기 어려우며, 담당자 확인 후 회신드리겠습니다.', note: '재고·할인·납기를 확인하기 전 확정 약속하지 마세요. 회신이 필요하면 동의를 받고 연락처를 확인하세요.' },
     { id: 'product-material-detail', category: '상품', icon: '◇', title: '304 스테인리스·제조국·제품 정보를 알고 싶어요', keywords: '304 스테인리스 등급 소재 제조국 원산지 무게 용량 식품용', context: '스테인리스 등급·제조국·무게·식품 접촉 정보 문의', phone: '정확한 상품명이나 모델명을 말씀해 주시면 소재 등급과 제조국 등 상품 정보를 확인해 안내드리겠습니다.', online: '안녕하세요, 고객님. 상품명이나 모델명을 알려주시면 공식 상품 정보와 제조사 자료를 확인해 소재 등급(예: 304 표기 여부), 제조국, 무게·용량, 식품 접촉 관련 안내를 항목별로 답변드리겠습니다. 확인 가능한 자료에 없는 정보는 추측하지 않고 확인 후 안내드리겠습니다.', note: '소재 등급·원산지·식품 접촉 안전성은 상품별 공식 자료에 기재된 사실만 안내하세요.' },
@@ -49,6 +50,9 @@ scripts.splice(0, scripts.length, ...uniqueScripts);
 
 const SCRIPT_STORAGE_KEY = 'callpilot.customScripts.v1';
 const MEMO_STORAGE_KEY = 'callpilot.quickMemo.v1';
+const INQUIRY_MEMO_STORAGE_KEY = 'callpilot.inquiryMemo.v1';
+const PHRASE_STORAGE_KEY = 'callpilot.fixedPhrases.v1';
+const CREDENTIAL_VAULT_STORAGE_KEY = 'callpilot.credentialVault.v1';
 const CHECKLIST_STORAGE_KEY = 'callpilot.dailyChecklist.v1';
 const builtInScriptIds = new Set(scripts.map((item) => item.id));
 const categoryStyles = { 배송: 'shipping', 반품: 'return', 교환: 'exchange', 상품: 'product', 네이버: 'naver', 쿠팡: 'coupang' };
@@ -76,7 +80,7 @@ const phoneLookupOverrides = {
     'return-02': '개봉 후 세척하거나 조리에 사용하셨나요?',
     'return-03': '반품 사유가 어떻게 되시나요?',
     'return-04': '반품 처리와 환불 진행 상황을 확인해 안내드리겠습니다.',
-    'exchange-01': '교환을 원하시는 크기나 색상을 말씀해 주시겠어요?',
+    'exchange-01': '옵션별 가격 차이로 교환은 어렵습니다. 반품 후 재주문해 주세요.',
     'exchange-02': '어느 부분에 문제가 있는지 말씀해 주시겠어요?',
     'exchange-03': '회수와 교환 상품 출고 상태를 확인해 안내드리겠습니다.',
     'product-01': '인덕션 사용 가능 여부를 확인해 드리겠습니다. 상품명이나 모델명을 말씀해 주시겠어요?',
@@ -96,6 +100,12 @@ const phoneLookupOverrides = {
 for (const item of scripts) {
     if (phoneLookupOverrides[item.id]) item.phone = phoneLookupOverrides[item.id];
 }
+const optionExchangeScript = scripts.find((item) => item.id === 'exchange-01');
+if (optionExchangeScript) {
+    optionExchangeScript.context = '옵션별 가격 차이로 교환이 어려워 반품 후 재주문을 안내하는 문의';
+    optionExchangeScript.phone = '옵션별 가격 차이로 교환은 어렵습니다. 반품 후 원하시는 옵션으로 재주문해 주세요.';
+    optionExchangeScript.online = '안녕하세요, 고객님. 다른 크기나 색상으로 변경하는 경우 옵션별 가격 차이가 있어 교환으로 처리가 어렵습니다. 번거로우시겠지만 기존 상품을 반품하신 뒤 원하시는 옵션으로 다시 주문해 주세요. 반품 접수 방법은 주문 내역 확인 후 안내드리겠습니다.';
+}
 const listElement = document.querySelector('#scriptList');
 const panelElement = document.querySelector('#responsePanel');
 const searchElement = document.querySelector('#scriptSearch');
@@ -107,7 +117,6 @@ let activeScriptId = scripts[0].id;
 let activeChannel = 'phone';
 let toastTimer;
 let memoSaveTimer;
-let callMemoDraft = '';
 
 function syncScriptListHeight() {
     if (window.matchMedia('(max-width: 800px)').matches || panelElement.hidden) {
@@ -246,7 +255,7 @@ function getResponseText(item, channel = activeChannel) {
     return response;
 }
 
-const greetingLine = '안녕하세요. 제이엠 고객센터입니다.';
+const greetingLine = '안녕하세요 제이엠입니다.';
 const orderLookupFallback = [
     '성함으로 주문 내역이 확인되지 않아서요. 주문하실 때 입력하신 휴대폰 번호 확인 가능하실까요?',
     '혹시 어느 사이트에서 주문해 주셨을까요?',
@@ -256,44 +265,50 @@ const orderLookupFallback = [
 const phoneFlows = {
     'product-general': [
         { text: greetingLine },
-        { text: '네, 상품 관련 문의 도와드리겠습니다. 어떤 상품이 궁금하신지 상품명이나 모델명과 함께 말씀해 주시겠어요?' }
+        { text: '어떤 상품이 궁금하신지 상품명 말씀해 주시겠어요?' }
+    ],
+    'invoice-documents': [
+        { text: greetingLine },
+        { text: '계산서 발행을 위해 사업자등록증 사본과 이메일 주소가 필요합니다.' },
+        { text: '서류와 이메일 주소 준비 가능하실까요?' },
+        { text: '감사합니다. 접수 방법 확인 후 안내드리겠습니다.' }
     ],
     'ship-01': [
-        { text: greetingLine }, { text: '배송 상황 확인 도와드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
+        { text: greetingLine }, { text: '주문하신 분 성함 말씀해 주시겠어요?' },
         { text: '네, 잠시만요. 확인해 보겠습니다.' },
-        { text: '확인 결과, 현재 [배송 상태]이며 [확인된 일정]에 배송될 예정입니다.' }
+        { text: '현재 [배송 상태]이며 [확인된 일정]에 배송될 예정입니다.' }
     ],
     'ship-02': [
-        { text: greetingLine }, { text: '출고 여부와 배송 조회 상태 확인해 드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
+        { text: greetingLine }, { text: '주문하신 분 성함 말씀해 주시겠어요?' },
         { text: '네, 잠시만요. 확인해 보겠습니다.' },
-        { text: '확인 결과, [출고 및 운송장 상태]입니다. [확인된 배송 안내]드리겠습니다.' }
+        { text: '[출고 및 운송장 상태]입니다. [확인된 배송 안내]드리겠습니다.' }
     ],
     'ship-03': [
-        { text: greetingLine }, { text: '배송지 변경 가능 여부 확인해 드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
-        { text: '네, 잠시만요. 출고 여부 확인해 보겠습니다.' },
+        { text: greetingLine }, { text: '주문하신 분 성함 말씀해 주시겠어요?' },
+        { text: '네, 잠시만요.' },
         { text: '아직 출고 전이라 변경 가능합니다. 변경하실 주소 말씀해 주시겠어요?' },
-        { text: '이미 출고된 경우: 현재 출고가 진행되어 배송지 변경이 어렵습니다. 택배사에서 변경 가능한지 확인해 안내드리겠습니다.', section: '해당하는 경우' }
+        { text: '이미 출고된 경우: 현재 출고가 진행되어 배송지 변경이 어렵습니다.', section: '해당하는 경우' }
     ],
     'ship-04': [
-        { text: greetingLine }, { text: '상품이 파손되어 죄송합니다. 교환과 반품 중 어떤 처리를 원하시나요?' },
+        { text: greetingLine }, { text: '죄송합니다. 교환과 반품 중 어떤 처리를 원하시나요?' },
         { text: '네, [교환/반품]으로 도와드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
-        { text: '파손된 부분 확인을 위해 사진이 필요합니다. 사진을 보내실 수 있도록 지금 문자 보내드려도 될까요?' },
-        { text: '문자 받으시면 파손된 부분이 잘 보이게 사진을 첨부해 답장 부탁드립니다. 확인 후 처리 방법 안내드리겠습니다.' }
+        { text: '파손된 부분 확인을 위해 사진이 필요해서요. 사진을 보내실 수 있도록 문자 하나 보내드릴게요.' },
+        { text: '문자 받으시면 파손된 부분 사진을 첨부 부탁드려요.' }
     ],
     'return-01': [
-        { text: greetingLine }, { text: '네, 반품 접수 도와드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
-        { text: '네, 잠시만요. 주문 내역 확인해 보겠습니다.' },
+        { text: greetingLine }, { text: '주문하신 분 성함 말씀해 주시겠어요?' },
+        { text: '네, 잠시만요.' },
         { text: '네, [상품명/옵션] 반품 원하시는 것 맞으실까요?' },
         { text: '상품을 개봉하거나 사용하셨나요?' },
         { text: '네, 반품 접수 진행하겠습니다. 단순 변심 반품 배송비는 [확인된 금액]입니다.' }
     ],
     'return-02': [
-        { text: greetingLine }, { text: '반품 가능 여부 확인 도와드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
+        { text: greetingLine }, { text: '주문하신 분 성함 말씀해 주시겠어요?' },
         { text: '개봉 후 세척하거나 조리에 사용하셨나요?' },
         { text: '네, 상품 상태와 반품 기준 확인 후 가능 여부와 배송비 안내드리겠습니다.' }
     ],
     'return-03': [
-        { text: greetingLine }, { text: '반품 배송비 확인해 드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
+        { text: greetingLine }, { text: '주문하신 분 성함 말씀해 주시겠어요?' },
         { text: '반품 사유가 어떻게 되실까요?' },
         { text: '확인 결과, 해당 주문의 반품 배송비는 [확인된 금액]입니다.' }
     ],
@@ -303,10 +318,10 @@ const phoneFlows = {
         { text: '현재 [확인된 처리 단계]이며, 다음 절차는 [확인된 안내]입니다.' }
     ],
     'exchange-01': [
-        { text: greetingLine }, { text: '네, 교환 접수 도와드리겠습니다. 주문하신 분 성함 말씀해 주시겠어요?' },
-        { text: '교환하실 상품과 현재 옵션 확인하겠습니다. [상품명/현재 옵션] 맞으실까요?' },
-        { text: '어떤 크기나 색상으로 교환 원하시나요?' },
-        { text: '네, [변경 옵션]으로 교환 접수하겠습니다. 교환 배송비는 [확인된 금액]입니다.' }
+        { text: greetingLine },
+        { text: '옵션별 가격 차이로 교환은 어렵습니다. 반품 후 원하시는 옵션으로 재주문해 주세요.' },
+        { text: '반품 접수 도와드릴까요? 주문하신 분 성함 말씀해 주세요.' },
+        { text: '잠시만요.' }
     ],
     'exchange-02': [
         { text: greetingLine }, { text: '상품 문제로 불편을 드려 죄송합니다. 주문하신 분 성함 말씀해 주시겠어요?' },
@@ -417,7 +432,7 @@ const phoneFlows = {
 function getPhoneFlow(item) {
     if (phoneFlows[item.id]) {
         const flow = [...phoneFlows[item.id]];
-        if (item.category !== '상품') {
+        if (item.category !== '상품' && item.id !== 'exchange-01') {
             flow.push(...orderLookupFallback.map((text) => ({ text, section: '주문 조회가 되지 않을 때' })));
         }
         return flow;
@@ -443,7 +458,6 @@ function getPhoneFlow(item) {
 function renderList() {
     const visibleScripts = getVisibleScripts();
     if (!visibleScripts.some((item) => item.id === activeScriptId)) {
-        callMemoDraft = '';
         activeScriptId = visibleScripts[0]?.id || null;
     }
 
@@ -479,7 +493,8 @@ function renderResponse(item) {
             ? `<div class="flow-branch">${escapeHtml(step.section)}</div>`
             : '';
         lastPhoneSection = step.section || '';
-        return `${sectionMarkup}<article class="flow-step"><div class="flow-index">${String(index + 1).padStart(2, '0')}</div><div class="flow-content"><p>${escapeHtml(step.text)}</p></div></article>`;
+        const spokenText = step.text.includes('잠시만요') ? '잠시만요.' : step.text;
+        return `${sectionMarkup}<article class="flow-step"><div class="flow-index">${String(index + 1).padStart(2, '0')}</div><div class="flow-content"><p>${escapeHtml(spokenText)}</p></div></article>`;
     }).join('');
     const responseMarkup = activeChannel === 'phone'
         ? `<div class="call-flow" aria-label="상담사가 말할 대사">${phoneFlowMarkup}</div>`
@@ -487,9 +502,6 @@ function renderResponse(item) {
     const style = categoryStyles[item.category] || 'product';
     const sourceLink = item.source ? `<a class="source-link" href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceLabel || '공식 안내 확인')} ↗</a>` : '';
     const customActions = item.isCustom ? `<div class="custom-actions"><button type="button" data-edit-script="${escapeHtml(item.id)}">문구 수정</button><button type="button" data-delete-script="${escapeHtml(item.id)}">삭제</button></div>` : '';
-    const callNoteMarkup = activeChannel === 'phone'
-        ? `<div class="call-note"><label for="callMemoInput">통화 메모</label><textarea id="callMemoInput" rows="3" placeholder="통화 중 확인할 내용이나 후속 조치를 적어두세요.">${escapeHtml(callMemoDraft)}</textarea><div class="call-note-footer"><span>이 문의를 보는 동안 임시로 작성됩니다.</span><button type="button" id="clearCallMemo">비우기</button></div></div>`
-        : '';
     panelElement.innerHTML = `<div class="response-head"><span class="response-label"><span class="item-icon ${style}">${escapeHtml(item.icon || categoryIcons[item.category])}</span>${activeChannel === 'phone' ? '전화 우선 응대' : '온라인 상세 안내'}</span><span class="response-number">${String(scripts.indexOf(item) + 1).padStart(2, '0')} / ${scripts.length}</span></div>
         <h3>${escapeHtml(item.title)}</h3><p class="response-context">${escapeHtml(item.context)}</p>
         <div class="response-modes" role="group" aria-label="응대 채널 선택">
@@ -498,7 +510,6 @@ function renderResponse(item) {
         </div>
         ${responseMarkup}
         ${sourceLink}
-        ${callNoteMarkup}
         ${customActions}`;
     requestAnimationFrame(syncScriptListHeight);
 }
@@ -523,6 +534,386 @@ function showToast(message) {
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toastElement.classList.remove('is-visible'), 1900);
 }
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const temporaryInput = document.createElement('textarea');
+        temporaryInput.value = text;
+        temporaryInput.setAttribute('readonly', '');
+        temporaryInput.style.position = 'fixed';
+        temporaryInput.style.opacity = '0';
+        document.body.append(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand('copy');
+        temporaryInput.remove();
+        return copied;
+    }
+}
+
+let savedPhrases = {};
+try {
+    const storedPhrases = JSON.parse(localStorage.getItem(PHRASE_STORAGE_KEY) || '{}');
+    if (storedPhrases && typeof storedPhrases === 'object' && !Array.isArray(storedPhrases)) savedPhrases = storedPhrases;
+} catch { /* use the built-in phrases */ }
+const normalizePhraseTone = (value) => String(value)
+    .replaceAll('안녕하세요 고객님~', '안녕하세요, 고객님.')
+    .replaceAll('안녕하세요 고객님,', '안녕하세요, 고객님.')
+    .replaceAll('고객님~', '고객님,')
+    .replaceAll(' :)', '.')
+    .replaceAll('^^', '.');
+let phrasesWereNormalized = false;
+document.querySelectorAll('.phrase-input').forEach((phrase) => {
+    const defaultText = phrase.value.replaceAll('\\n', '\n');
+    const storedText = typeof savedPhrases[phrase.dataset.phraseId] === 'string' ? savedPhrases[phrase.dataset.phraseId] : defaultText;
+    phrase.value = normalizePhraseTone(storedText);
+    if (phrase.value !== storedText) {
+        savedPhrases[phrase.dataset.phraseId] = phrase.value;
+        phrasesWereNormalized = true;
+    }
+    phrase.addEventListener('input', () => {
+        savedPhrases[phrase.dataset.phraseId] = phrase.value;
+        try { localStorage.setItem(PHRASE_STORAGE_KEY, JSON.stringify(savedPhrases)); } catch { /* keep editing available for this session */ }
+    });
+});
+if (phrasesWereNormalized) {
+    try { localStorage.setItem(PHRASE_STORAGE_KEY, JSON.stringify(savedPhrases)); } catch { /* keep normalized text in the current page */ }
+}
+document.addEventListener('click', async (event) => {
+    const copyButton = event.target.closest('[data-copy-text], [data-copy-target]');
+    if (!copyButton) return;
+    const target = copyButton.dataset.copyTarget ? document.getElementById(copyButton.dataset.copyTarget) : null;
+    const text = target ? (target.value ?? target.textContent).trim() : copyButton.dataset.copyText.replaceAll('\\n', '\n');
+    const copied = await copyText(text);
+    showToast(copied ? '클립보드에 복사했어요.' : '복사할 수 없습니다. 텍스트를 직접 선택해 주세요.');
+});
+
+const credentialVault = document.querySelector('#credentialVault');
+const vaultWorkspace = document.querySelector('#vaultWorkspace');
+const vaultEntryForm = document.querySelector('#vaultEntryForm');
+const vaultEntryList = document.querySelector('#vaultEntryList');
+const vaultStatus = document.querySelector('#vaultStatus');
+const vaultLegacyNotice = document.querySelector('#vaultLegacyNotice');
+const resetLegacyVaultButton = document.querySelector('#resetLegacyVault');
+const vaultEncoder = new TextEncoder();
+const vaultDecoder = new TextDecoder();
+const VAULT_DATABASE_NAME = 'callpilot-credential-vault';
+const VAULT_KEY_STORE = 'keys';
+const VAULT_KEY_ID = 'browser-key';
+let credentialVaultKey = null;
+let credentialEntries = [];
+let vaultLoading = false;
+
+function readCredentialVaultRecord() {
+    try {
+        const record = JSON.parse(localStorage.getItem(CREDENTIAL_VAULT_STORAGE_KEY) || 'null');
+        return record && record.iv && record.ciphertext ? record : null;
+    } catch { return null; }
+}
+
+function bytesToBase64(bytes) {
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return btoa(binary);
+}
+
+function base64ToBytes(value) {
+    return Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+}
+
+function openVaultKeyDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(VAULT_DATABASE_NAME, 2);
+        request.onupgradeneeded = () => {
+            if (!request.result.objectStoreNames.contains(VAULT_KEY_STORE)) request.result.createObjectStore(VAULT_KEY_STORE);
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Unable to open the credential key store'));
+    });
+}
+
+async function getOrCreateCredentialVaultKey() {
+    if (!window.crypto?.subtle || !window.indexedDB) throw new Error('Secure browser storage is unavailable');
+    const newKey = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    const database = await openVaultKeyDatabase();
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(VAULT_KEY_STORE, 'readwrite');
+        const store = transaction.objectStore(VAULT_KEY_STORE);
+        const request = store.get(VAULT_KEY_ID);
+        let selectedKey;
+        request.onsuccess = () => {
+            if (request.result) selectedKey = request.result;
+            else {
+                selectedKey = newKey;
+                store.put(newKey, VAULT_KEY_ID);
+            }
+        };
+        request.onerror = () => transaction.abort();
+        transaction.oncomplete = () => {
+            database.close();
+            resolve(selectedKey);
+        };
+        transaction.onerror = () => {
+            database.close();
+            reject(transaction.error || request.error || new Error('Unable to retrieve the credential key'));
+        };
+        transaction.onabort = () => {
+            database.close();
+            reject(transaction.error || request.error || new Error('Credential key request aborted'));
+        };
+    });
+}
+
+async function deleteCredentialVaultKey() {
+    const database = await openVaultKeyDatabase();
+    await new Promise((resolve, reject) => {
+        const transaction = database.transaction(VAULT_KEY_STORE, 'readwrite');
+        transaction.objectStore(VAULT_KEY_STORE).delete(VAULT_KEY_ID);
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error || new Error('Unable to delete the credential key'));
+        transaction.onabort = () => reject(transaction.error || new Error('Credential key deletion aborted'));
+    }).finally(() => database.close());
+}
+
+async function persistCredentialVault() {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encrypted = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        credentialVaultKey,
+        vaultEncoder.encode(JSON.stringify(credentialEntries))
+    );
+    const record = {
+        version: 2,
+        algorithm: 'AES-GCM',
+        iv: bytesToBase64(iv),
+        ciphertext: bytesToBase64(new Uint8Array(encrypted))
+    };
+    localStorage.setItem(CREDENTIAL_VAULT_STORAGE_KEY, JSON.stringify(record));
+}
+
+function lockCredentialVault() {
+    credentialVaultKey = null;
+    credentialEntries = [];
+    vaultWorkspace.hidden = true;
+    vaultEntryList.replaceChildren();
+    vaultEntryForm.reset();
+}
+
+function renderCredentialEntries() {
+    vaultEntryList.replaceChildren();
+    credentialEntries.forEach((entry, index) => {
+        const card = document.createElement('article');
+        card.className = 'vault-entry';
+        card.dataset.entryIndex = String(index);
+
+        for (const [field, labelText, type] of [
+            ['siteName', '사이트 이름', 'text'],
+            ['siteId', '아이디', 'text'],
+            ['sitePassword', '비밀번호', 'password']
+        ]) {
+            const label = document.createElement('label');
+            label.className = 'vault-entry-field';
+            label.append(document.createTextNode(labelText));
+            const input = document.createElement('input');
+            input.type = type;
+            input.value = entry[field];
+            input.autocomplete = 'off';
+            input.dataset.vaultField = field;
+            label.append(input);
+            if (field === 'sitePassword') {
+                const reveal = document.createElement('button');
+                reveal.type = 'button';
+                reveal.className = 'vault-reveal-button';
+                reveal.dataset.revealPassword = '';
+                reveal.textContent = '비밀번호 보기';
+                label.append(reveal);
+            }
+            card.append(label);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'vault-entry-actions';
+        const saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.className = 'vault-save-button';
+        saveButton.dataset.saveEntry = String(index);
+        saveButton.textContent = '수정 저장';
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'vault-remove-button';
+        deleteButton.dataset.removeEntry = String(index);
+        deleteButton.textContent = '삭제';
+        actions.append(saveButton, deleteButton);
+        card.append(actions);
+        vaultEntryList.append(card);
+    });
+    if (!credentialEntries.length) {
+        const example = document.createElement('article');
+        example.className = 'vault-entry vault-entry-example';
+        for (const [label, value] of [
+            ['사이트 이름', '사이트 이름 입력'],
+            ['아이디', '아이디 입력 후 저장'],
+            ['비밀번호', '비밀번호 입력 후 저장']
+        ]) {
+            const row = document.createElement('div');
+            row.className = 'vault-example-row';
+            const rowLabel = document.createElement('span');
+            rowLabel.textContent = label;
+            const rowValue = document.createElement('strong');
+            rowValue.textContent = value;
+            row.append(rowLabel, rowValue);
+            example.append(row);
+        }
+        vaultEntryList.append(example);
+    }
+}
+
+async function openCredentialVault() {
+    if (!credentialVault.open || credentialVaultKey || vaultLoading) return;
+    vaultLoading = true;
+    vaultStatus.textContent = '';
+    vaultLegacyNotice.hidden = true;
+    resetLegacyVaultButton.hidden = true;
+    try {
+        const record = readCredentialVaultRecord();
+        if (record && (record.version !== 2 || record.algorithm !== 'AES-GCM')) {
+            vaultLegacyNotice.hidden = false;
+            resetLegacyVaultButton.hidden = false;
+            vaultStatus.textContent = '이전 방식의 보관함을 확인했습니다.';
+            return;
+        }
+        const browserKey = await getOrCreateCredentialVaultKey();
+        let entries = [];
+        if (record) {
+            const decrypted = await crypto.subtle.decrypt(
+                { name: 'AES-GCM', iv: base64ToBytes(record.iv) },
+                browserKey,
+                base64ToBytes(record.ciphertext)
+            );
+            const parsedEntries = JSON.parse(vaultDecoder.decode(decrypted));
+            if (!Array.isArray(parsedEntries)) throw new Error('Invalid vault payload');
+            entries = parsedEntries.filter((entry) => entry && typeof entry.siteName === 'string' && typeof entry.siteId === 'string' && typeof entry.sitePassword === 'string');
+        }
+        if (!credentialVault.open) return;
+        credentialVaultKey = browserKey;
+        credentialEntries = entries;
+        vaultWorkspace.hidden = false;
+        renderCredentialEntries();
+    } catch {
+        credentialVaultKey = null;
+        credentialEntries = [];
+        vaultStatus.textContent = '이 브라우저에서 보안 저장소를 사용할 수 없습니다.';
+    } finally {
+        vaultLoading = false;
+    }
+}
+
+resetLegacyVaultButton.addEventListener('click', () => {
+    if (!window.confirm('이전 보관함 데이터를 영구 삭제할까요?')) return;
+    try { localStorage.removeItem(CREDENTIAL_VAULT_STORAGE_KEY); } catch { /* local storage may be disabled */ }
+    vaultLegacyNotice.hidden = true;
+    resetLegacyVaultButton.hidden = true;
+    vaultStatus.textContent = '';
+    openCredentialVault();
+});
+
+vaultEntryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const entry = {
+        siteName: document.querySelector('#vaultSiteName').value.trim(),
+        siteId: document.querySelector('#vaultSiteId').value.trim(),
+        sitePassword: document.querySelector('#vaultSitePassword').value
+    };
+    if (!entry.siteName || !entry.siteId || !entry.sitePassword) return;
+    credentialEntries.push(entry);
+    try {
+        await persistCredentialVault();
+        vaultEntryForm.reset();
+        renderCredentialEntries();
+        vaultStatus.textContent = '';
+    } catch {
+        credentialEntries.pop();
+        vaultStatus.textContent = '저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.';
+    }
+});
+
+vaultEntryList.addEventListener('click', async (event) => {
+    const revealButton = event.target.closest('[data-reveal-password]');
+    if (revealButton) {
+        const passwordInput = revealButton.closest('.vault-entry-field').querySelector('input');
+        passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+        revealButton.textContent = passwordInput.type === 'password' ? '비밀번호 보기' : '비밀번호 숨기기';
+        return;
+    }
+    const saveButton = event.target.closest('[data-save-entry]');
+    if (saveButton) {
+        const index = Number(saveButton.dataset.saveEntry);
+        const card = saveButton.closest('.vault-entry');
+        const updated = {
+            siteName: card.querySelector('[data-vault-field="siteName"]').value.trim(),
+            siteId: card.querySelector('[data-vault-field="siteId"]').value.trim(),
+            sitePassword: card.querySelector('[data-vault-field="sitePassword"]').value
+        };
+        if (!updated.siteName || !updated.siteId || !updated.sitePassword) {
+            vaultStatus.textContent = '사이트 이름, 아이디, 비밀번호를 모두 입력해 주세요.';
+            return;
+        }
+        const previous = credentialEntries[index];
+        credentialEntries[index] = updated;
+        try {
+            await persistCredentialVault();
+            renderCredentialEntries();
+            vaultStatus.textContent = '';
+        } catch {
+            credentialEntries[index] = previous;
+            vaultStatus.textContent = '수정 내용을 저장하지 못했습니다.';
+        }
+        return;
+    }
+    const deleteButton = event.target.closest('[data-remove-entry]');
+    if (deleteButton) {
+        const index = Number(deleteButton.dataset.removeEntry);
+        if (!window.confirm('이 사이트 계정을 삭제할까요?')) return;
+        const [removed] = credentialEntries.splice(index, 1);
+        try {
+            await persistCredentialVault();
+            renderCredentialEntries();
+            vaultStatus.textContent = '';
+        } catch {
+            credentialEntries.splice(index, 0, removed);
+            vaultStatus.textContent = '삭제 내용을 저장하지 못했습니다.';
+        }
+    }
+});
+
+document.querySelector('#deleteCredentialVault').addEventListener('click', async () => {
+    if (!window.confirm('저장된 모든 사이트 계정과 암호화 보관함을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')) return;
+    try { localStorage.removeItem(CREDENTIAL_VAULT_STORAGE_KEY); } catch { /* local storage may be disabled */ }
+    credentialVaultKey = null;
+    credentialEntries = [];
+    try {
+        await deleteCredentialVaultKey();
+        credentialVaultKey = await getOrCreateCredentialVaultKey();
+        vaultWorkspace.hidden = false;
+        renderCredentialEntries();
+        vaultStatus.textContent = '';
+    } catch {
+        vaultWorkspace.hidden = true;
+        vaultStatus.textContent = '보관함 데이터는 삭제했지만 브라우저 키를 초기화하지 못했습니다.';
+    }
+});
+
+credentialVault.addEventListener('toggle', () => {
+    if (credentialVault.open) openCredentialVault();
+    else {
+        lockCredentialVault();
+        vaultLegacyNotice.hidden = true;
+        resetLegacyVaultButton.hidden = true;
+        vaultStatus.textContent = '';
+    }
+});
 
 const scriptDialog = document.querySelector('#scriptDialog');
 const scriptForm = document.querySelector('#scriptForm');
@@ -598,7 +989,10 @@ scriptDialog.addEventListener('click', (event) => {
 
 const memoInput = document.querySelector('#quickMemo');
 const memoStatus = document.querySelector('#memoSaveStatus');
-try { memoInput.value = localStorage.getItem(MEMO_STORAGE_KEY) || ''; } catch { memoStatus.textContent = '저장 불가'; }
+const inquiryMemoInput = document.querySelector('#inquiryMemo');
+const inquiryMemoStatus = document.querySelector('#inquiryMemoStatus');
+try { memoInput.value = localStorage.getItem(MEMO_STORAGE_KEY) || ''; } catch { memoStatus.textContent = '저장 실패'; }
+try { inquiryMemoInput.value = localStorage.getItem(INQUIRY_MEMO_STORAGE_KEY) || ''; } catch { inquiryMemoStatus.textContent = '저장 실패'; }
 memoInput.addEventListener('input', () => {
     memoStatus.textContent = '저장 중…';
     window.clearTimeout(memoSaveTimer);
@@ -614,6 +1008,18 @@ document.querySelector('#clearMemo').addEventListener('click', () => {
     try { localStorage.removeItem(MEMO_STORAGE_KEY); } catch { /* local storage may be disabled */ }
     memoStatus.textContent = '메모를 비웠어요';
     memoInput.focus();
+});
+inquiryMemoInput.addEventListener('input', () => {
+    try {
+        localStorage.setItem(INQUIRY_MEMO_STORAGE_KEY, inquiryMemoInput.value);
+        inquiryMemoStatus.textContent = '저장됨';
+    } catch { inquiryMemoStatus.textContent = '저장 실패'; }
+});
+document.querySelector('#clearInquiryMemo').addEventListener('click', () => {
+    inquiryMemoInput.value = '';
+    try { localStorage.removeItem(INQUIRY_MEMO_STORAGE_KEY); } catch { /* local storage may be disabled */ }
+    inquiryMemoStatus.textContent = '메모를 비웠어요';
+    inquiryMemoInput.focus();
 });
 
 document.querySelector('#exportScripts').addEventListener('click', () => {
@@ -659,7 +1065,6 @@ document.querySelector('#importFile').addEventListener('change', async (event) =
 listElement.addEventListener('click', (event) => {
     const button = event.target.closest('[data-script-id]');
     if (!button) return;
-    if (activeScriptId !== button.dataset.scriptId) callMemoDraft = '';
     activeScriptId = button.dataset.scriptId;
     renderList();
 });
@@ -678,15 +1083,6 @@ document.querySelector('.side-nav').addEventListener('click', (event) => {
 
 searchElement.addEventListener('input', renderList);
 panelElement.addEventListener('click', (event) => {
-    if (event.target.closest('#clearCallMemo')) {
-        callMemoDraft = '';
-        const callMemoInput = panelElement.querySelector('#callMemoInput');
-        if (callMemoInput) {
-            callMemoInput.value = '';
-            callMemoInput.focus();
-        }
-        return;
-    }
     const editButton = event.target.closest('[data-edit-script]');
     if (editButton) {
         openScriptDialog(editButton.dataset.editScript);
@@ -703,9 +1099,6 @@ panelElement.addEventListener('click', (event) => {
         renderResponse(scripts.find((script) => script.id === activeScriptId));
         return;
     }
-});
-panelElement.addEventListener('input', (event) => {
-    if (event.target.id === 'callMemoInput') callMemoDraft = event.target.value;
 });
 document.querySelector('#resetSearch').addEventListener('click', () => {
     searchElement.value = '';
